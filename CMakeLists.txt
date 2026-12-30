@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.22)
+project(RaySkipEQ VERSION 1.0.0 LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+include(FetchContent)
+FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.4 GIT_SHALLOW TRUE)
+FetchContent_MakeAvailable(JUCE)
+juce_add_plugin(RaySkipEQ PRODUCT_NAME "RAYSKIP EQ PRO" COMPANY_NAME "RAYSKIP TV"
+    PLUGIN_MANUFACTURER_CODE Rskp PLUGIN_CODE Reqp FORMATS VST3 AU VST3_CATEGORIES Fx EQ)
+juce_add_binary_data(Assets SOURCES Resources/ui.jpg)
+target_sources(RaySkipEQ PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp)
+target_compile_definitions(RaySkipEQ PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
+target_link_libraries(RaySkipEQ PRIVATE Assets juce::juce_audio_utils juce::juce_dsp PUBLIC juce::juce_recommended_config_flags)
